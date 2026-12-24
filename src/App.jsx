@@ -5,14 +5,16 @@ import PostDetail from "./pages/PostDetail";
 import NewPost from "./pages/NewPost";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
+import { useState } from "react";
 
 function App() {
+  const [newPosts] = useState([]);
   return (
     <>
       <Navbar />
       <main className="container">
         <Routes>
-          <Route path="/" element={<PostList />} />
+          <Route path="/" element={<PostList newPosts={newPosts} />} />{" "}
           <Route path="/posts/:id" element={<PostDetail />} />
           <Route path="/new" element={<NewPost />} />
           <Route path="/about" element={<About />} />
