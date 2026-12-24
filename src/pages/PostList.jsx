@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 import PostCard from "../components/PostCard";
 import usePageTitle from "../hooks/usePageTitle";
 
-const API_URL = "https://jsonplaceholder.typicode.com/posts";
-const PAGE_SIZE = 12;
+const API_URL = "https://dummyjson.com/posts?limit=0";const PAGE_SIZE = 12;
 
 function PostList({ newPosts = [] }) {
   usePageTitle("Posts");
@@ -28,7 +27,7 @@ function PostList({ newPosts = [] }) {
           throw new Error(`Could not load posts (status ${response.status}).`);
         }
         const data = await response.json();
-        setApiPosts(data);
+        setApiPosts(data.posts);
         setLoading(false);
       } catch (err) {
         if (err.name === "AbortError") return;

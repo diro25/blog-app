@@ -222,3 +222,20 @@ button:hover {
   font-weight: 600;
   color: var(--color-primary);
 }
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 var(--space);
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.15rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #115e59;
+  background: #ccfbf1;
+  border-radius: 999px;
+}

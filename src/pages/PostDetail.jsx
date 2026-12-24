@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import usePageTitle from "../hooks/usePageTitle";
 
-const API_URL = "https://jsonplaceholder.typicode.com/posts";
-const TOTAL_API_POSTS = 100;
+const API_URL = "https://dummyjson.com/posts";
+const TOTAL_API_POSTS = 251;
 
 function PostDetail({ newPosts = [] }) {
   const { id } = useParams();
@@ -17,6 +17,8 @@ function PostDetail({ newPosts = [] }) {
   const [error, setError] = useState("");
   const [notFound, setNotFound] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const API_URL = "https://dummyjson.com/posts";
+  const TOTAL_API_POSTS = 251;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -51,7 +53,9 @@ function PostDetail({ newPosts = [] }) {
           return;
         }
         if (!response.ok) {
-          throw new Error(`Could not load the post (status ${response.status}).`);
+          throw new Error(
+            `Could not load the post (status ${response.status}).`,
+          );
         }
 
         const data = await response.json();
@@ -62,7 +66,7 @@ function PostDetail({ newPosts = [] }) {
         setError(
           err instanceof TypeError
             ? "Network problem. Check your connection and try again."
-            : err.message
+            : err.message,
         );
         setLoading(false);
       }
@@ -105,13 +109,22 @@ function PostDetail({ newPosts = [] }) {
 
   return (
     <article className="post-detail">
-      <Link to="/" className="back-link">← Back to all posts</Link>
+      <Link to="/" className="back-link">
+        ← Back to all posts
+      </Link>
       <h1>{shown.title}</h1>
       <p className="post-meta">
         {isCreated
           ? "Published by you"
           : `Post #${shown.id} · Author ${shown.userId}`}
       </p>
+      {shown.tags && shown.tags.length > 0 && (
+        <ul className="tags" aria-label="Tags">
+          {shown.tags.map((tag) => (
+            <li key={tag}>#{tag}</li>
+          ))}
+        </ul>
+      )}
       <p className="post-body">{shown.body}</p>
 
       {!isCreated && (
