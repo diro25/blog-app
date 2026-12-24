@@ -15,7 +15,10 @@ function App() {
       <main className="container">
         <Routes>
           <Route path="/" element={<PostList newPosts={newPosts} />} />{" "}
-          <Route path="/posts/:id" element={<PostDetail />} />
+          <Route
+            path="/posts/:id"
+            element={<PostDetail newPosts={newPosts} />}
+          />{" "}
           <Route path="/new" element={<NewPost />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />

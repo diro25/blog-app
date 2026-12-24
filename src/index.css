@@ -182,3 +182,43 @@ button:hover {
   display: block;
   margin: 1.5rem auto 0;
 }
+/* ===== Post detail ===== */
+.post-detail {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.post-detail h1 {
+  text-transform: capitalize;
+  line-height: 1.25;
+}
+
+.post-meta {
+  color: #475569;
+}
+
+.post-body {
+  font-size: 1.1rem;
+  white-space: pre-line;
+}
+
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space);
+  margin-top: 2rem;
+  padding-top: var(--space);
+  border-top: 1px solid #cbd5e1;
+}
+
+.post-nav a {
+  font-weight: 600;
+  color: var(--color-primary);
+}
