@@ -115,7 +115,7 @@ function PostDetail({ newPosts = [] }) {
       <h1>{shown.title}</h1>
       <p className="post-meta">
         {isCreated
-          ? "Published by you"
+          ? `Published by ${shown.author}`
           : `Post #${shown.id} · Author ${shown.userId}`}
       </p>
       {shown.tags && shown.tags.length > 0 && (
