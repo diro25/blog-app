@@ -344,3 +344,99 @@ button.secondary:hover {
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
 }
+
+/* ===== STEP 5: RESPONSIVE DESIGN ===== */
+
+/* Tablet and smaller screens */
+@media (max-width: 768px) {
+
+  .container {
+    padding: 1rem;
+  }
+
+  .site-header {
+    gap: 0.75rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+  }
+
+  .post-detail {
+    max-width: 100%;
+  }
+
+  .post-body {
+    font-size: 1rem;
+  }
+
+  .post-form {
+    max-width: 100%;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+
+  .site-header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .nav-links a {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.9rem;
+  }
+
+  .container {
+    padding: 0.75rem;
+  }
+
+  .post-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-card {
+    padding: 0.9rem;
+  }
+
+  .post-detail h1 {
+    font-size: 1.6rem;
+  }
+
+  .post-body {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .post-nav {
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}
+
+/* Prevent long content from breaking the layout */
+.post-card,
+.post-detail,
+.post-form {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
