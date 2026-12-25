@@ -35,11 +35,17 @@ function App() {
 
   return (
     <>
+      <a href="#main" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar />
-      <main className="container">
+      <main id="main" className="container" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<PostList newPosts={newPosts} />} />
-          <Route path="/posts/:id" element={<PostDetail newPosts={newPosts} />} />
+          <Route
+            path="/posts/:id"
+            element={<PostDetail newPosts={newPosts} />}
+          />
           <Route path="/new" element={<NewPost onAdd={addPost} />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
