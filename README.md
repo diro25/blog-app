@@ -1,49 +1,55 @@
 # DevBlog
 
-A multi-page React blog app. Read posts from an API, open a single post, search by title, and publish your own post with a validated form. Built to practice React Router, `useEffect`, and controlled forms.
+A responsive, multi-page blog application built with React. DevBlog allows users to browse posts, view individual articles, search by title, and publish new posts through a validated form.
+
+This project was built to practice React Router, API integration with `useEffect`, and controlled forms.
 
 ## Preview
 
-**Desktop**
+### Desktop
 
-![DevBlog desktop view](screenshots/desktop.png)
+![DevBlog Desktop Preview](screenshots/desktop.png)
 
-**Mobile**
+### Mobile
 
-![DevBlog mobile view](screenshots/mobile.png)
+![DevBlog Mobile Preview](screenshots/mobile.png)
 
-**Form with validation**
+### New Post Form
 
-![DevBlog new post form](screenshots/form.png)
+![DevBlog Form Validation](screenshots/form.png)
 
 ## Live Demo
 
-[https://blog-app-l9qw.vercel.app/](https://your-project.vercel.app)
+[**View Live Demo**](https://blog-app-l9qw.vercel.app/)
 
 ## Features
 
-- **Pages:** `/` post list, `/posts/:id` post detail, `/new` new post form, `/about`, and a 404 page
-- Shared navigation on every page, with the active link highlighted
-- Posts are loaded from the DummyJSON API with `useEffect`, with loading, error (with a retry button), and empty states
-- Search posts by title, and a "Show more" button
-- Post detail reads its id with `useParams` and works when opened directly
-- Previous and next post links, and tags on each post
-- Controlled form with labels, per-field validation, character counters, and accessible error messages
-- A valid submit adds the post, saves it in `localStorage`, and goes home without a page reload
-- Responsive layout, keyboard friendly, with a skip link and reduced-motion support
+- **Multi-page navigation:** Home (`/`), Post Details (`/posts/:id`), New Post (`/new`), About (`/about`), and a custom 404 page.
+- **Shared navigation:** Consistent navigation across all pages with active link highlighting.
+- **API Integration:** Fetches posts from the DummyJSON API using React's `useEffect`.
+- **Loading and Error States:** Displays loading indicators, error messages with a retry button, and empty states.
+- **Search Functionality:** Search posts by title.
+- **Show More:** Load additional posts without navigating to another page.
+- **Post Details:** View individual posts using React Router's `useParams`.
+- **Post Navigation:** Navigate between previous and next posts.
+- **Post Tags:** Display tags associated with each post.
+- **Validated Form:** Controlled form with field validation, character counters, and accessible error messages.
+- **Local Storage:** Saves newly created posts in `localStorage`.
+- **Responsive Design:** Optimized for desktop and mobile devices.
+- **Accessibility:** Keyboard-friendly navigation, skip links, and reduced-motion support.
 
 ## Built With
 
-- React
-- React Router
-- Vite
-- JavaScript
-- CSS3 (Grid, Flexbox, variables)
-- [DummyJSON](https://dummyjson.com/) API
+- **React** – Component-based UI development.
+- **React Router** – Client-side routing and navigation.
+- **Vite** – Development server and build tool.
+- **JavaScript (ES6+)** – Application logic.
+- **CSS3** – Responsive styling using Grid, Flexbox, and CSS variables.
+- **DummyJSON API** – External API for fetching posts.
 
 ## Project Structure
 
-```
+```text
 blog-app/
 ├── index.html
 ├── package.json
@@ -68,31 +74,62 @@ blog-app/
 
 ## Getting Started
 
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+1. Clone the repository:
+
 ```bash
 git clone https://github.com/diro25/blog-app.git
+```
+
+2. Navigate to the project directory:
+
+```bash
 cd blog-app
+```
+
+3. Install dependencies:
+
+```bash
 npm install
+```
+
+4. Start the development server:
+
+```bash
 npm run dev
 ```
 
-Then open the address shown in the terminal (usually `http://localhost:5173`).
+5. Open the local URL displayed in your terminal (usually `http://localhost:5173`).
 
 ## What I Learned
 
-- How client-side routing works with React Router: `Routes`, `Route`, `NavLink`, `useParams`, and `useNavigate`
-- Why a fetch belongs in `useEffect`, how the dependency array works, and how to clean up with `AbortController`
-- That `fetch` does not throw on a 404, so I check `response.ok` myself
-- That `useParams` returns strings, so I convert the id with `Number()`
-- How to build a controlled form with per-field validation and accessible error messages
-- How to lift state up, and how to save data with `localStorage`
-- Why a single-page app needs a rewrite rule (`vercel.json`) so direct links work after deploying
+Through this project, I gained practical experience with:
+
+- Implementing client-side routing using React Router (`Routes`, `Route`, `NavLink`, `useParams`, and `useNavigate`).
+- Fetching API data with `useEffect` and understanding dependency arrays.
+- Managing asynchronous requests and cleaning them up with `AbortController`.
+- Handling HTTP errors by checking `response.ok` because `fetch()` does not automatically reject on HTTP error responses.
+- Reading route parameters and converting string IDs into numbers using `Number()`.
+- Building controlled forms with field-level validation.
+- Improving accessibility with meaningful labels and error messages.
+- Lifting state up to share data between components.
+- Persisting user-created posts using `localStorage`.
+- Configuring Vercel rewrite rules to support direct navigation to routes in a single-page application.
 
 ## Future Improvements
 
-- Edit and delete my own posts
-- Add comments to a post
-- Use a real backend so new posts are shared between users
-- Add a dark mode
+- Add the ability to edit and delete user-created posts.
+- Implement a commenting system.
+- Build a backend API to store and share posts between users.
+- Add dark mode support.
 
 ## Author
 
@@ -100,7 +137,6 @@ Then open the address shown in the terminal (usually `http://localhost:5173`).
 
 - GitHub: [@diro25](https://github.com/diro25)
 
-
 ## License
 
-This project is open source and available under the [MIT License](https://opensource.org/licenses/MIT).
+This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
