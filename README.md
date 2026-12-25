@@ -18,7 +18,7 @@ A multi-page React blog app. Read posts from an API, open a single post, search 
 
 ## Live Demo
 
-[add your Vercel link here](https://your-project.vercel.app)
+[https://blog-app-l9qw.vercel.app/](https://your-project.vercel.app)
 
 ## Features
 
@@ -99,7 +99,7 @@ Then open the address shown in the terminal (usually `http://localhost:5173`).
 **Diriba**
 
 - GitHub: [@diro25](https://github.com/diro25)
-- LinkedIn: add your LinkedIn link here
+
 
 ## License
 
